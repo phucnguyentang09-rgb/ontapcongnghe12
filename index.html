@@ -1,311 +1,481 @@
-<script>
-const EXAM_DATA = {
-  de1: {
-    title: "Đề minh hoạ số 1",
-    part1: [
-      {
-        q: "Câu 1. Lĩnh vực kĩ thuật điện đóng vai trò cốt lõi nào sau đây đối với đời sống và sản xuất?",
-        opts: [
-          "A. Thay thế hoàn toàn các ngành cơ khí và xây dựng truyền thống.",
-          "B. Cung cấp năng lượng điện, thiết bị và giải pháp tự động hóa phục vụ sản xuất và sinh hoạt.",
-          "C. Chỉ tập trung vào việc khai thác than đá và dầu mỏ.",
-          "D. Chỉ áp dụng trong các nhà máy công nghiệp nặng quy mô lớn."
-        ],
-        ans: 1,
-        explain: "Kĩ thuật điện cung cấp điện năng, thiết bị điện và giải pháp tự động hóa cho cả sản xuất lẫn đời sống."
-      },
-      {
-        q: "Câu 2. Kĩ sư thiết kế hệ thống điện có nhiệm vụ chủ yếu nào dưới đây?",
-        opts: [
-          "A. Trực tiếp vận hành và thay thế bóng đèn tại các hộ gia đình.",
-          "B. Tính toán, lập bản vẽ và lựa chọn thiết bị phù hợp cho mạng điện hoặc công trình.",
-          "C. Thu tiền điện và kiểm tra chỉ số công tơ hằng tháng.",
-          "D. Sản xuất vỏ nhựa cách điện cho ổ cắm và công tắc."
-        ],
-        ans: 1,
-        explain: "Thiết kế hệ thống điện gắn với tính toán phụ tải, lập bản vẽ nguyên lí/lắp đặt và chọn thiết bị."
-      },
-      {
-        q: "Câu 3. Khi máy phát điện xoay chiều ba pha hoạt động, sức điện động trên các pha lệch nhau một góc:",
-        opts: ["A. π/2.", "B. π.", "C. 2π/3.", "D. 2π."],
-        ans: 2,
-        explain: "Ba sức điện động pha của hệ thống ba pha lệch nhau 120° hay 2π/3 rad."
-      }
-    ],
-    part2: [
-      {
-        q: "Câu 1. Mạch điện chiếu sáng phòng khách gồm cầu chì, công tắc hai cực K1, công tắc ba cực K2 và hai đèn Đ1, Đ2 có cùng công suất.",
-        items: [
-          { label: "a) Khi K1 đóng, chuyển mạch K2 sẽ làm hai đèn sáng, tắt luân phiên nhau.", ans: true, explain: "Cấu hình chuyển mạch K2 điều khiển luân phiên đường cấp cho hai đèn." },
-          { label: "b) Khi K1 đóng, hai đèn Đ1 và Đ2 có thể sáng đồng thời.", ans: false, explain: "Hai đèn mắc luân phiên qua K2 nên không sáng đồng thời theo sơ đồ mô tả." },
-          { label: "c) Khi K1 ngắt, cả hai đèn đều tắt dù K2 ở vị trí nào.", ans: true, explain: "K1 là công tắc tổng cắt nguồn vào nhánh điều khiển." },
-          { label: "d) Có thể thay cầu chì bằng aptomat để tự động cắt mạch điện khi xảy ra quá tải hoặc ngắn mạch.", ans: true, explain: "Aptomat (MCB) bảo vệ quá tải và ngắn mạch an toàn, tiện thao tác lại." }
-        ]
-      }
-    ]
-  },
-  de2: {
-    title: "Đề minh hoạ số 2",
-    part1: [
-      {
-        q: "Câu 1. Kĩ thuật điện là ngành kĩ thuật liên quan đến",
-        opts: [
-          "A. nghiên cứu và ứng dụng các linh kiện bán dẫn để xử lí tín hiệu.",
-          "B. nghiên cứu, thiết kế, chế tạo máy móc, thiết bị cơ khí.",
-          "C. nghiên cứu và ứng dụng công nghệ thông tin để quản lí dữ liệu.",
-          "D. nghiên cứu và ứng dụng công nghệ điện, điện tử,... vào sản xuất, truyền tải, phân phối và sử dụng điện năng."
-        ],
-        ans: 3,
-        explain: "Kĩ thuật điện bao trùm chuỗi sản xuất, truyền tải, phân phối và sử dụng điện năng."
-      },
-      {
-        q: "Câu 3. Dòng điện xoay chiều ba pha gồm ba dòng điện xoay chiều hình sin có cùng tần số, cùng biên độ nhưng lệch pha nhau một góc là:",
-        opts: ["A. π/6 rad", "B. π/3 rad", "C. 2π/3 rad.", "D. π rad"],
-        ans: 2,
-        explain: "Ba pha lệch nhau 2π/3 rad."
-      }
-    ],
-    part2: [
-      {
-        q: "Câu 2. Khi lựa chọn và sử dụng đồ dùng điện trong gia đình theo hướng tiết kiệm điện năng:",
-        items: [
-          { label: "a) Ưu tiên chọn thiết bị có dán nhãn năng lượng với số sao càng nhiều (hiệu suất càng cao) thì càng tiết kiệm điện.", ans: true, explain: "Nhãn năng lượng 5 sao thể hiện mức hiệu suất cao nhất." },
-          { label: "b) Cài đặt điều hoà ở nhiệt độ hợp lí (khoảng 26 °C – 28 °C) và đóng kín cửa phòng giúp giảm điện năng tiêu thụ.", ans: true, explain: "Giảm chênh lệch nhiệt độ trong - ngoài giúp máy nén hoạt động ít hơn." },
-          { label: "c) Để tủ lạnh tiết kiệm điện, nên mở cửa tủ thường xuyên và cho thực phẩm còn nóng vào bên trong.", ans: false, explain: "Mở cửa nhiều và bỏ đồ nóng làm tăng tải làm lạnh, tốn điện." },
-          { label: "d) Rút phích cắm hoặc tắt hẳn các thiết bị không sử dụng trong thời gian dài giúp tránh hao phí điện ở chế độ chờ.", ans: true, explain: "Chế độ chờ (standby) vẫn tiêu thụ điện liên tục." }
-        ]
-      }
-    ]
-  }
-};
-
-let state = {
-  mode: null, // 'review' | 'exam'
-  examKey: 'de1',
-  p1Ans: {},
-  p2Ans: {},
-  submitted: false,
-  secondsLeft: 45 * 60,
-  timerId: null
-};
-
-const $ = (id) => document.getElementById(id);
-
-function goHome() {
-  clearInterval(state.timerId);
-  state.mode = null;
-  state.submitted = false;
-  if ($('home-screen')) $('home-screen')?.classList.remove('hidden');
-  if ($('workspace')) $('workspace')?.classList.add('hidden');
-  if ($('header-controls')) $('header-controls')?.classList.add('hidden');
-  if ($('bottom-submit-area')) $('bottom-submit-area')?.classList.add('hidden');
-  if ($('aside-actions')) $('aside-actions')?.classList.add('hidden');
-  if ($('aside-restart')) $('aside-restart')?.classList.add('hidden');
-}
-
-function startReview(examKey = 'de1') {
-  startSession('review', examKey);
-}
-
-function startExam(examKey = 'de1') {
-  startSession('exam', examKey);
-}
-
-function startSession(mode, examKey) {
-  clearInterval(state.timerId);
-  state.mode = mode;
-  state.examKey = examKey;
-  state.p1Ans = {};
-  state.p2Ans = {};
-  state.submitted = false;
-  state.secondsLeft = 45 * 60;
-
-  if ($('home-screen')) $('home-screen').classList.add('hidden');
-  if ($('workspace')) $('workspace').classList.remove('hidden');
-  if ($('header-controls')) $('header-controls').classList.remove('hidden');
-  if ($('mode-badge')) {
-    $('mode-badge').textContent = mode === 'review' ? 'Chế độ Ôn tập' : 'Chế độ Kiểm tra';
-  }
-
-  if (mode === 'exam') {
-    if ($('bottom-submit-area')) $('bottom-submit-area').classList.remove('hidden');
-    if ($('aside-actions')) $('aside-actions').classList.remove('hidden');
-    if ($('aside-restart')) $('aside-restart').classList.add('hidden');
-    updateTimerText();
-    state.timerId = setInterval(() => {
-      state.secondsLeft--;
-      updateTimerText();
-      if (state.secondsLeft <= 0) submitExam();
-    }, 1000);
-  } else {
-    if ($('bottom-submit-area')) $('bottom-submit-area').classList.add('hidden');
-    if ($('aside-actions')) $('aside-actions').classList.add('hidden');
-    if ($('aside-restart')) $('aside-restart').classList.remove('hidden');
-    if ($('timer-text')) $('timer-text').textContent = 'Ôn tập';
-  }
-
-  renderAll();
-}
-
-function updateTimerText() {
-  if (!$('timer-text')) return;
-  const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
-  const s = String(state.secondsLeft % 60).padStart(2, '0');
-  $('timer-text').textContent = `${m}:${s}`;
-}
-
-function renderAll() {
-  const exam = EXAM_DATA[state.examKey] || EXAM_DATA.de1;
-  renderPart1(exam);
-  renderPart2(exam);
-  renderPalettes(exam);
-  updateProgress(exam);
-}
-
-function renderPart1(exam) {
-  const wrap = $('part1-list');
-  if (!wrap) return;
-  wrap.innerHTML = exam.part1.map((item, idx) => {
-    const picked = state.p1Ans[idx];
-    const showFeedback = state.mode === 'review' || state.submitted;
-    const optsHtml = item.opts.map((opt, oIdx) => {
-      let cls = 'border-slate-200 hover:bg-slate-50';
-      if (picked === oIdx) cls = 'border-blue-600 bg-blue-50 font-medium';
-      if (showFeedback && oIdx === item.ans) cls = 'border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold';
-      if (showFeedback && picked === oIdx && picked !== item.ans) cls = 'border-rose-500 bg-rose-50 text-rose-900';
-      return `<button type="button" onclick="pickP1(${idx},${oIdx})" class="w-full text-left p-3 rounded-xl border ${cls} transition">${opt}</button>`;
-    }).join('');
-    const explainHtml = showFeedback
-      ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700"><b>Giải thích:</b> ${item.explain}</div>`
-      : '';
-    return `<div id="q-p1-${idx}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm fade-in">
-      <p class="font-semibold text-slate-900 mb-3">${item.q}</p>
-      <div class="space-y-2">${optsHtml}</div>${explainHtml}
-    </div>`;
-  }).join('');
-}
-
-function renderPart2(exam) {
-  const wrap = $('part2-list');
-  if (!wrap) return;
-  wrap.innerHTML = exam.part2.map((block, qIdx) => {
-    const rows = block.items.map((sub, sIdx) => {
-      const key = `${qIdx}-${sIdx}`;
-      const val = state.p2Ans[key];
-      const showFeedback = state.mode === 'review' || state.submitted;
-      const btnCls = (target) => {
-        if (val === target) {
-          if (!showFeedback) return 'bg-blue-600 text-white border-blue-600';
-          return sub.ans === target ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600';
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập & Thi Thử Công Nghệ 12 - Kiểm Tra Cuối Học Kì I</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: { 900: '#0f172a', 800: '#1e293b', 700: '#1e3a8a', 600: '#1d4ed8' }
+          }
         }
-        if (showFeedback && sub.ans === target) return 'border-emerald-600 text-emerald-700 bg-emerald-50';
-        return 'border-slate-300 text-slate-700 hover:bg-slate-50';
-      };
-      return `<div class="p-3 rounded-xl border border-slate-200">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span class="text-sm text-slate-800">${sub.label}</span>
-          <div class="flex gap-2 shrink-0">
-            <button type="button" onclick="pickP2('${key}',true)" class="px-3 py-1 rounded-lg border text-xs font-semibold ${btnCls(true)}">Đúng</button>
-            <button type="button" onclick="pickP2('${key}',false)" class="px-3 py-1 rounded-lg border text-xs font-semibold ${btnCls(false)}">Sai</button>
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+  <header class="bg-navy-900 text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg">
+          <i class="fa-solid fa-bolt text-xl text-yellow-300"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base leading-tight">CÔNG NGHỆ 12</h1>
+          <p class="text-xs text-blue-200">Ôn tập & Kiểm tra Cuối HK I</p>
+        </div>
+      </div>
+      <div id="header-controls" class="hidden flex items-center gap-2 sm:gap-3">
+        <span id="mode-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-700 text-blue-100"></span>
+        <div class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 border border-slate-600 flex items-center gap-1.5">
+          <i class="fa-regular fa-clock text-amber-300"></i>
+          <span id="timer-text">45:00</span>
+        </div>
+        <button type="button" onclick="goHome()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600">
+          Trang chủ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- MÀN HÌNH CHÍNH -->
+    <section id="home-screen" class="space-y-6 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Đề minh hoạ kiểm tra cuối học kì I</h2>
+        <p class="text-sm text-slate-600 mt-1">Gồm Phần I (Trắc nghiệm nhiều lựa chọn) và Phần II (Đúng/Sai tương tác) theo 2 đề bạn đã gửi.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 text-blue-800">ĐỀ SỐ 1</span>
+            <h3 class="text-lg font-bold text-navy-900 mt-3">Đề minh hoạ số 1</h3>
+            <p class="text-sm text-slate-600 mt-1">Lĩnh vực kĩ thuật điện, hệ thống điện, máy phát ba pha, mạch chiếu sáng K1 - K2.</p>
+          </div>
+          <div class="flex gap-3">
+            <button type="button" onclick="startReview('de1')" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">
+              <i class="fa-solid fa-book-open mr-1.5"></i>Ôn tập
+            </button>
+            <button type="button" onclick="startExam('de1')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm">
+              <i class="fa-solid fa-stopwatch mr-1.5"></i>Kiểm tra
+            </button>
           </div>
         </div>
-        ${showFeedback ? `<p class="mt-2 text-xs text-slate-600">Đáp án: <b>${sub.ans ? 'Đúng' : 'Sai'}</b> — ${sub.explain}</p>` : ''}
-      </div>`;
-    }).join('');
-    return `<div id="q-p2-${qIdx}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm fade-in">
-      <p class="font-semibold text-slate-900 mb-3">${block.q}</p>
-      <div class="space-y-2">${rows}</div>
-    </div>`;
-  }).join('');
-}
 
-function renderPalettes(exam) {
-  const p1 = $('palette-part1');
-  const p2 = $('palette-part2');
-  if (p1) {
-    p1.innerHTML = exam.part1.map((item, idx) => {
-      const picked = state.p1Ans[idx];
-      let cls = 'bg-slate-100 text-slate-700 border-slate-300';
-      if (state.mode === 'review' || state.submitted) {
-        if (picked !== undefined) cls = picked === item.ans ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-rose-500 text-white border-rose-500';
-      } else if (picked !== undefined) {
-        cls = 'bg-blue-600 text-white border-blue-600';
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">ĐỀ SỐ 2</span>
+            <h3 class="text-lg font-bold text-navy-900 mt-3">Đề minh hoạ số 2</h3>
+            <p class="text-sm text-slate-600 mt-1">Khái niệm kĩ thuật điện, tần số lưới, tiết kiệm điện năng, an toàn điện.</p>
+          </div>
+          <div class="flex gap-3">
+            <button type="button" onclick="startReview('de2')" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm">
+              <i class="fa-solid fa-book-open mr-1.5"></i>Ôn tập
+            </button>
+            <button type="button" onclick="startExam('de2')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm">
+              <i class="fa-solid fa-stopwatch mr-1.5"></i>Kiểm tra
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHÔNG GIAN LÀM BÀI -->
+    <section id="workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        <div id="score-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase text-emerald-700">Kết quả bài làm</p>
+              <h3 id="score-text" class="text-xl font-extrabold text-emerald-950 mt-0.5"></h3>
+            </div>
+            <button type="button" onclick="restartCurrent()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+              Làm lại đề này
+            </button>
+          </div>
+        </div>
+
+        <section class="pt-1">
+          <div class="flex items-center gap-2 mb-4 px-1">
+            <span class="px-3 py-1 rounded-lg bg-blue-700 text-white text-xs font-bold uppercase">Phần I</span>
+            <h3 class="font-bold text-navy-900 text-base sm:text-lg">Câu trắc nghiệm nhiều phương án lựa chọn</h3>
+          </div>
+          <div id="part1-list" class="space-y-4"></div>
+        </section>
+
+        <section class="pt-4">
+          <div class="flex items-center gap-2 mb-4 px-1">
+            <span class="px-3 py-1 rounded-lg bg-blue-700 text-white text-xs font-bold uppercase">Phần II</span>
+            <h3 class="font-bold text-navy-900 text-base sm:text-lg">Câu trắc nghiệm đúng sai</h3>
+          </div>
+          <div id="part2-list" class="space-y-6"></div>
+        </section>
+
+        <div id="bottom-submit-area" class="hidden pt-4 pb-8 flex justify-center">
+          <button type="button" onclick="confirmSubmitModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow">
+            <i class="fa-solid fa-paper-plane mr-2"></i>Nộp bài và Chấm điểm
+          </button>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-grip text-blue-600"></i>Danh sách câu hỏi
+          </h4>
+          <span id="progress-text" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0/0</span>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase text-slate-400 mb-2">Phần I</p>
+          <div id="palette-part1" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase text-slate-400 mb-2">Phần II</p>
+          <div id="palette-part2" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
+        <div id="aside-actions" class="hidden pt-3 border-t border-slate-100">
+          <button type="button" onclick="confirmSubmitModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i>Nộp bài ngay
+          </button>
+        </div>
+
+        <div id="aside-restart" class="hidden pt-3 border-t border-slate-100">
+          <button type="button" onclick="restartCurrent()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            <i class="fa-solid fa-rotate-right mr-1.5"></i>Làm lại đề này
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-lg font-bold text-navy-900 mb-2">Xác nhận nộp bài?</h3>
+      <p class="text-sm text-slate-600 mb-6">Bạn có chắc chắn muốn nộp bài và kết thúc thời gian làm bài không?</p>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold">
+          Kiểm tra lại
+        </button>
+        <button type="button" onclick="submitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CIRCUIT_SVG = `
+      <svg viewBox="0 0 420 175" class="w-full max-w-md mx-auto my-3 bg-slate-50 border border-slate-200 rounded-xl p-2">
+        <line x1="20" y1="25" x2="395" y2="25" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="8" y="29" font-size="11" fill="#dc2626" font-weight="bold">A</text>
+        <line x1="20" y1="50" x2="395" y2="50" stroke="#334155" stroke-width="2.5"/>
+        <text x="8" y="54" font-size="11" fill="#334155" font-weight="bold">O</text>
+        <rect x="135" y="65" width="18" height="42" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="160" y="90" font-size="11" fill="#0f172a">Cầu chì</text>
+        <line x1="144" y1="25" x2="144" y2="65" stroke="#0f172a" stroke-width="2"/>
+        <line x1="144" y1="107" x2="144" y2="132" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="245" cy="86" r="18" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <line x1="232" y1="73" x2="258" y2="99" stroke="#0f172a" stroke-width="2"/>
+        <line x1="258" y1="73" x2="232" y2="99" stroke="#0f172a" stroke-width="2"/>
+        <text x="239" y="62" font-size="11" font-weight="bold">Đ1</text>
+        <circle cx="245" cy="142" r="18" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <line x1="232" y1="129" x2="258" y2="155" stroke="#0f172a" stroke-width="2"/>
+        <line x1="258" y1="129" x2="232" y2="155" stroke="#0f172a" stroke-width="2"/>
+        <text x="239" y="170" font-size="11" font-weight="bold">Đ2</text>
+        <line x1="144" y1="132" x2="205" y2="132" stroke="#0f172a" stroke-width="2"/>
+        <line x1="205" y1="115" x2="205" y2="145" stroke="#0f172a" stroke-width="2"/>
+        <text x="184" y="156" font-size="10" font-weight="bold">K1</text>
+        <text x="208" y="110" font-size="10" font-weight="bold">K2</text>
+        <line x1="263" y1="86" x2="355" y2="86" stroke="#0f172a" stroke-width="2"/>
+        <line x1="263" y1="142" x2="355" y2="142" stroke="#0f172a" stroke-width="2"/>
+        <line x1="355" y1="50" x2="355" y2="142" stroke="#0f172a" stroke-width="2"/>
+      </svg>
+    `;
+
+    const EXAM_DATA = {
+      de1: {
+        title: "Đề minh hoạ số 1",
+        part1: [
+          { q: "Câu 1. Lĩnh vực kĩ thuật điện đóng vai trò cốt lõi nào sau đây đối với đời sống và sản xuất?", opts: ["A. Thay thế hoàn toàn các ngành cơ khí và xây dựng truyền thống.", "B. Cung cấp năng lượng điện, thiết bị và giải pháp tự động hóa phục vụ sản xuất và sinh hoạt.", "C. Chỉ tập trung vào việc khai thác than đá và dầu mỏ.", "D. Chỉ áp dụng trong các nhà máy công nghiệp nặng quy mô lớn."], ans: 1, explain: "Kĩ thuật điện cung cấp năng lượng điện, thiết bị và giải pháp tự động hóa cho sản xuất và sinh hoạt." },
+          { q: "Câu 2. Kĩ sư thiết kế hệ thống điện có nhiệm vụ chủ yếu nào dưới đây?", opts: ["A. Trực tiếp vận hành và thay thế bóng đèn tại các hộ gia đình.", "B. Tính toán, lập bản vẽ và lựa chọn thiết bị phù hợp cho mạng điện hoặc công trình.", "C. Thu tiền điện và kiểm tra chỉ số công tơ hằng tháng.", "D. Sản xuất vỏ nhựa cách điện cho ổ cắm và công tắc."], ans: 1, explain: "Kĩ sư thiết kế tính toán phụ tải, lập bản vẽ và chọn thiết bị phù hợp." },
+          { q: "Câu 3. Khi máy phát điện xoay chiều ba pha hoạt động, sức điện động trên các pha lệch nhau một góc:", opts: ["A. π/2.", "B. π.", "C. 2π/3.", "D. 2π."], ans: 2, explain: "Ba pha lệch nhau 2π/3 rad (120°)." },
+          { q: "Câu 4. Các thành phần của hệ thống điện quốc gia liên kết với nhau để thực hiện quá trình nào sau đây?", opts: ["A. Sản xuất, phân phối, phân tích, tiêu thụ điện năng.", "B. Sản xuất, phân phối, lưu trữ, tiêu thụ điện năng.", "C. Sản xuất, truyền tải, lưu trữ, tiêu thụ điện năng.", "D. Sản xuất, truyền tải, phân phối, tiêu thụ điện năng."], ans: 3, explain: "Hệ thống điện quốc gia gồm: sản xuất – truyền tải – phân phối – tiêu thụ." },
+          { q: "Câu 5. Nhược điểm của phương pháp sản xuất điện năng từ năng lượng gió là", opts: ["A. gây phát thải nhiều khí nhà kính.", "B. sử dụng nguồn năng lượng hoá thạch, không tái tạo.", "C. tạo ra chất thải hạt nhân và bức xạ.", "D. công suất phát điện thấp, không ổn định; chi phí đầu tư lớn."], ans: 3, explain: "Điện gió phụ thuộc tốc độ gió nên công suất kém ổn định và chi phí đầu tư ban đầu cao." },
+          { q: "Câu 6. Vai trò của trạm biến áp:", opts: ["A. Hạ áp từ lưới điện phân phối xuống điện áp hạ áp", "B. Lấy điện từ tủ điện phân phối tổng để phân phối tiếp cho các tủ điện động lực và tủ điện chiếu sáng trong phân xưởng", "C. Lấy điện từ đường hạ áp 380/220V của máy biến áp để phân phối cho các tủ điện phân phối nhánh", "D. Kết nối các thành phần của mạng điện (từ trạm biến áp đến các tủ điện và đến tải)"], ans: 0, explain: "Trạm biến áp biến đổi cấp điện áp, hạ áp từ lưới phân phối xuống điện áp hạ áp." },
+          { q: "Câu 7. Mạng điện hạ áp dùng trong sinh hoạt ở Việt Nam có điện áp dây/điện áp pha là", opts: ["A. 380/220 V.", "B. 220/110 V.", "C. 22/0,4 kV.", "D. 110/220 V."], ans: 0, explain: "Mạng điện hạ áp sinh hoạt phổ biến ở Việt Nam là 380 V (dây) / 220 V (pha)." },
+          { q: "Câu 8. Nhiệm vụ của thiết bị đóng – cắt nguồn:", opts: ["A. Bảo vệ chống quá tải và đóng – cắt nguồn điện từ công tơ cấp cho hệ thống điện và các mạch nhánh.", "B. Bảo vệ chống quá tải và đóng hoặc ngắt nguồn điện từ lưới hạ áp cấp cho hệ thống điện qua thiết bị đo lường điện.", "C. Đóng – cắt nguồn điện từ tủ điện nhánh cấp cho tải thường là các đèn chiếu sáng, bình nóng lạnh,...", "D. Bảo vệ quá tải và đóng cắt nguồn điện mạch nhánh cấp cho chiếu sáng, điều hòa nhiệt độ, ổ cắm điện."], ans: 1, explain: "Thiết bị đóng – cắt nguồn đóng/ngắt nguồn từ lưới hạ áp cấp cho hệ thống qua thiết bị đo lường." },
+          { q: "Câu 9. Trong hệ thống điện gia đình, công tắc điện có nhiệm vụ", opts: ["A. đo lượng điện năng tiêu thụ của hệ thống điện.", "B. tự động cắt điện khi xảy ra ngắn mạch.", "C. đóng – cắt nguồn điện từ tủ điện nhánh cấp cho tải, thường là các đèn chiếu sáng, bình nóng lạnh,...", "D. lấy điện từ hệ thống điện cấp cho các tải di động như quạt, tủ lạnh."], ans: 2, explain: "Công tắc dùng để đóng – cắt nguồn cho tải điện." },
+          { q: "Câu 10. Thông số dòng điện ghi trên một công tơ điện là 5(20) A có nghĩa là", opts: ["A. dòng điện định mức của công tơ là 20 A, dòng điện tối thiểu là 5 A.", "B. điện áp định mức của công tơ là 5 V, điện áp quá tải tối đa là 20 V.", "C. công tơ đo được tối đa 5 kWh trong 20 giờ.", "D. dòng điện định mức của công tơ là 5 A, dòng điện cho phép quá tải tối đa là 20 A."], ans: 3, explain: "5 A là dòng định mức (cơ bản), 20 A là dòng quá tải tối đa cho phép." }
+        ],
+        part2: [
+          {
+            q: "Câu 1. Một gia đình lắp mạch điện chiếu sáng phòng khách như hình bên, gồm cầu chì, công tắc hai cực K1, công tắc ba cực K2 và hai đèn Đ1, Đ2 có cùng công suất.",
+            svg: CIRCUIT_SVG,
+            items: [
+              { label: "a) Khi K1 đóng, chuyển mạch K2 sẽ làm hai đèn sáng, tắt luân phiên nhau.", ans: true, explain: "Đúng theo nhận định trên đề." },
+              { label: "b) Khi K1 đóng, hai đèn Đ1 và Đ2 có thể sáng đồng thời.", ans: false, explain: "Sai theo nhận định trên đề." },
+              { label: "c) Khi K1 ngắt, cả hai đèn đều tắt dù K2 ở vị trí nào.", ans: true, explain: "Đúng theo nhận định trên đề." },
+              { label: "d) Có thể thay cầu chì bằng aptomat để tự động cắt mạch điện khi xảy ra quá tải hoặc ngắn mạch.", ans: true, explain: "Đúng theo nhận định trên đề." }
+            ]
+          },
+          {
+            q: "Câu 2. Có các nhận định sau về biện pháp tiết kiệm điện năng trong gia đình:",
+            items: [
+              { label: "a) Thay đèn sợi đốt 100 W bằng đèn LED 12 W có độ sáng tương đương giúp tiết kiệm điện năng.", ans: true, explain: "Đèn LED hiệu suất cao hơn nhiều so với đèn sợi đốt." },
+              { label: "b) Nên chọn thiết bị có công suất lớn hơn nhiều so với nhu cầu sử dụng để dùng được lâu.", ans: false, explain: "Chọn quá dư công suất gây lãng phí và tốn chi phí." },
+              { label: "c) Tắt các thiết bị điện khi không sử dụng là biện pháp tiết kiệm điện năng trong khâu sử dụng.", ans: true, explain: "Đúng." },
+              { label: "d) Thiết bị có dán nhãn năng lượng với số sao càng ít thì càng tiết kiệm điện.", ans: false, explain: "Số sao càng nhiều thì hiệu suất càng cao, càng tiết kiệm điện." }
+            ]
+          },
+          {
+            q: "Câu 3. Có các nhận định sau về an toàn điện:",
+            items: [
+              { label: "a) Thả diều gần đường dây điện có thể gây tai nạn điện.", ans: true, explain: "Nguy cơ phóng điện, giật điện rất cao." },
+              { label: "b) Sử dụng thiết bị điện đúng điện áp định mức là một biện pháp đảm bảo an toàn điện.", ans: true, explain: "Đúng." },
+              { label: "c) Có thể trèo lên cột điện cao áp để lấy đồ nếu đường dây không phát ra tiếng kêu.", ans: false, explain: "Tuyệt đối không trèo lên cột điện cao áp." },
+              { label: "d) Nối đất vỏ kim loại của máy giặt không có tác dụng phòng chống điện giật.", ans: false, explain: "Nối đất giúp hạn chế rò điện, giảm nguy cơ điện giật." }
+            ]
+          },
+          {
+            q: "Câu 4. Có các nhận định sau về các thành phần của hệ thống điện trong gia đình:",
+            items: [
+              { label: "a) Aptomat trong tủ điện tổng có nhiệm vụ đo lượng điện năng tiêu thụ của gia đình.", ans: false, explain: "Công tơ điện mới có nhiệm vụ đo điện năng tiêu thụ." },
+              { label: "b) Tủ điện tổng đặt trong nhà, có nhiệm vụ bảo vệ chống quá tải và đóng – cắt nguồn điện từ công tơ cấp cho hệ thống điện và các mạch nhánh.", ans: true, explain: "Đúng." },
+              { label: "c) Các tủ điện nhánh được đặt ngoài trời, cạnh công tơ điện.", ans: false, explain: "Tủ điện nhánh thường đặt ở các khu vực/phòng trong nhà." },
+              { label: "d) Thiết bị lấy điện gồm ổ cắm và phích cắm, dùng để lấy điện cấp cho các tải như quạt, tủ lạnh.", ans: true, explain: "Đúng." }
+            ]
+          }
+        ]
+      },
+      de2: {
+        title: "Đề minh hoạ số 2",
+        part1: [
+          { q: "Câu 1. Kĩ thuật điện là ngành kĩ thuật liên quan đến", opts: ["A. nghiên cứu và ứng dụng các linh kiện bán dẫn để xử lí tín hiệu.", "B. nghiên cứu, thiết kế, chế tạo máy móc, thiết bị cơ khí.", "C. nghiên cứu và ứng dụng công nghệ thông tin để quản lí dữ liệu.", "D. nghiên cứu và ứng dụng công nghệ điện, điện tử,... vào sản xuất, truyền tải, phân phối và sử dụng điện năng."], ans: 3, explain: "Bao gồm sản xuất, truyền tải, phân phối và sử dụng điện năng." },
+          { q: "Câu 2. Thợ điện có nhiệm vụ gì trong việc bảo dưỡng và sửa chữa điện?", opts: ["A. Xác định phương pháp bảo trì và sửa chữa điện.", "B. Thực hiện bảo trì, sửa chữa điện.", "C. Giám sát kĩ thuật và thực hiện hoạt động bảo trì, sửa chữa điện.", "D. Thi công và lắp đặt điện."], ans: 1, explain: "Thợ điện trực tiếp thực hiện bảo trì, sửa chữa điện." },
+          { q: "Câu 3. Dòng điện xoay chiều ba pha gồm ba dòng điện xoay chiều hình sin có cùng tần số, cùng biên độ nhưng lệch pha nhau một góc là:", opts: ["A. π/6 rad", "B. π/3 rad", "C. 2π/3 rad.", "D. π rad"], ans: 2, explain: "Lệch pha 2π/3 rad." },
+          { q: "Câu 4. Hệ thống điện quốc gia gồm những thành phần chính nào?", opts: ["A. Nguồn điện, lưới điện, tải tiêu thụ điện.", "B. Thủy điện, máy biến áp, tải tiêu thụ.", "C. Nguồn điện, cáp quang, tải tiêu thụ.", "D. Thủy điện, lưới điện, tiêu thụ điện hộ gia đình."], ans: 0, explain: "Gồm nguồn điện, lưới điện và tải tiêu thụ điện." },
+          { q: "Câu 5. Ưu điểm của phương pháp sản xuất điện năng từ năng lượng mặt trời là", opts: ["A. công suất phát điện lớn, ổn định suốt ngày đêm.", "B. chi phí đầu tư ban đầu thấp.", "C. giá thành điện phụ thuộc vào giá nhiên liệu hoá thạch.", "D. năng lượng tái tạo, sạch, vô tận."], ans: 3, explain: "Năng lượng mặt trời sạch, tái tạo." },
+          { q: "Câu 6. Tủ điện phân phối tổng trong mạng điện sản xuất quy mô nhỏ có vai trò quan trọng gì?", opts: ["A. Nhận điện năng từ lưới phân phối, hạ điện áp thành 0,4kV để cấp điện năng cho cơ sở sản xuất.", "B. Nhận điện năng từ phía hạ áp của máy biến áp để cung cấp cho các tủ điện phân phối nhánh.", "C. Cung cấp điện năng cho các tủ điện động lực và tủ điện chiếu sáng của phân xưởng.", "D. Nhận điện năng từ tủ phân phối nhánh và cấp điện cho các thiết bị điện trong phân xưởng."], ans: 1, explain: "Nhận từ hạ áp máy biến áp và cấp cho các tủ phân phối nhánh." },
+          { q: "Câu 7. Tần số điện lưới của mạng điện hạ áp dùng trong sinh hoạt là bao nhiêu?", opts: ["A. 50 Hz.", "B. 220 Hz.", "C. 110 Hz.", "D. 2500 Hz."], ans: 0, explain: "Tần số lưới điện sinh hoạt ở Việt Nam là 50 Hz." },
+          { q: "Câu 8. Đường dây điện trong hệ thống điện gia đình có thể được lắp đặt theo những kiểu nào?", opts: ["A. Đi nổi hoặc đi ngầm trong tường.", "B. Chỉ đi ngầm dưới đất.", "C. Chỉ đi nổi trên trần nhà.", "D. Đi trên không bằng cột điện cao áp."], ans: 0, explain: "Có thể đi nổi hoặc đi ngầm trong tường." },
+          { q: "Câu 9. Trong hệ thống điện gia đình, thiết bị đo lường điện (công tơ điện) được đặt cùng thiết bị đóng – cắt nguồn ở", opts: ["A. tủ điện nhánh trong phòng ngủ.", "B. hộp công tắc trong phòng khách.", "C. ổ cắm điện trong nhà bếp.", "D. tủ điện ngoài trời."], ans: 3, explain: "Thường đặt ở tủ điện ngoài trời (đầu vào)." },
+          { q: "Câu 10. Hệ số công suất của tải có động cơ thường có giá trị là bao nhiêu?", opts: ["A. 0,6.", "B. 0,8.", "C. 1,0.", "D. 0,4."], ans: 1, explain: "Thường khoảng 0,8." },
+          { q: "Câu 11. An toàn điện là", opts: ["A. những kĩ năng cần thiết trong sửa chữa điện nhằm đảm bảo an toàn cho con người.", "B. những quy định, quy tắc cần thiết trong thiết kế điện nhằm đảm bảo an toàn cho thiết bị điện.", "C. những quy định, quy tắc và kĩ năng cần thiết trong thiết kế, sử dụng và bảo dưỡng sửa chữa điện nhằm đảm bảo an toàn cho con người, thiết bị và hệ thống lưới điện.", "D. những quy định, quy tắc cần thiết trong bảo dưỡng sửa chữa điện nhằm đảm bảo an toàn cho con người và thiết bị điện."], ans: 2, explain: "Bao gồm quy định, quy tắc và kĩ năng trong thiết kế, sử dụng, bảo dưỡng sửa chữa." },
+          { q: "Câu 12. Trong khâu thiết kế, biện pháp nào sau đây giúp tiết kiệm điện năng?", opts: ["A. Lựa chọn công nghệ phát điện kiểu truyền thống, hiệu suất thấp.", "B. Thiết kế sơ đồ mạng điện tuỳ ý, không cần phân bố đều các phụ tải.", "C. Thiết kế hệ thống bù công suất phản kháng, nâng cao hệ số công suất.", "D. Chọn dây dẫn có tiết diện nhỏ hơn giá trị tính toán."], ans: 2, explain: "Bù công suất phản kháng giúp giảm tổn thất điện năng." }
+        ],
+        part2: [
+          {
+            q: "Câu 2. Khi lựa chọn và sử dụng đồ dùng điện trong gia đình theo hướng tiết kiệm điện năng:",
+            items: [
+              { label: "a) Ưu tiên chọn thiết bị có dán nhãn năng lượng với số sao càng nhiều (hiệu suất càng cao) thì càng tiết kiệm điện.", ans: true, explain: "Đúng." },
+              { label: "b) Cài đặt điều hoà ở nhiệt độ hợp lí (khoảng 26 °C – 28 °C) và đóng kín cửa phòng giúp giảm điện năng tiêu thụ.", ans: true, explain: "Đúng." },
+              { label: "c) Để tủ lạnh tiết kiệm điện, nên mở cửa tủ thường xuyên và cho thực phẩm còn nóng vào bên trong.", ans: false, explain: "Sai." },
+              { label: "d) Rút phích cắm hoặc tắt hẳn các thiết bị không sử dụng trong thời gian dài giúp tránh hao phí điện ở chế độ chờ.", ans: true, explain: "Đúng." }
+            ]
+          }
+        ]
       }
-      return `<button type="button" onclick="jumpTo('q-p1-${idx}')" class="h-8 rounded-lg border text-xs font-semibold ${cls}">${idx + 1}</button>`;
-    }).join('');
-  }
-  if (p2) {
-    p2.innerHTML = exam.part2.map((_, idx) => {
-      const done = [0,1,2,3].some(s => state.p2Ans[`${idx}-${s}`] !== undefined);
-      const cls = done ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-100 text-slate-700 border-slate-300';
-      return `<button type="button" onclick="jumpTo('q-p2-${idx}')" class="h-8 rounded-lg border text-xs font-semibold ${cls}">${idx + 1}</button>`;
-    }).join('');
-  }
-}
+    };
 
-function pickP1(qIdx, oIdx) {
-  if (state.submitted && state.mode === 'exam') return;
-  state.p1Ans[qIdx] = oIdx;
-  renderAll();
-}
+    const state = { mode: null, examKey: 'de1', p1Ans: {}, p2Ans: {}, submitted: false, secondsLeft: 45 * 60, timerId: null };
+    const $ = (id) => document.getElementById(id);
 
-function pickP2(key, val) {
-  if (state.submitted && state.mode === 'exam') return;
-  state.p2Ans[key] = val;
-  renderAll();
-}
-
-function jumpTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-function updateProgress(exam) {
-  if (!$('progress-text')) return;
-  const total = exam.part1.length + exam.part2.length * 4;
-  const done = Object.keys(state.p1Ans).length + Object.keys(state.p2Ans).length;
-  $('progress-text').textContent = `${done}/${total}`;
-}
-
-function confirmSubmitModal() {
-  $('submit-modal')?.classList.remove('hidden');
-}
-
-function closeSubmitModal() {
-  $('submit-modal')?.classList.add('hidden');
-}
-
-function submitExam() {
-  closeSubmitModal();
-  clearInterval(state.timerId);
-  state.submitted = true;
-  const exam = EXAM_DATA[state.examKey] || EXAM_DATA.de1;
-  let score = 0;
-  exam.part1.forEach((q, i) => { if (state.p1Ans[i] === q.ans) score += 0.25; });
-  exam.part2.forEach((block, qIdx) => {
-    let right = 0;
-    block.items.forEach((sub, sIdx) => { if (state.p2Ans[`${qIdx}-${sIdx}`] === sub.ans) right++; });
-    const table = [0, 0.1, 0.25, 0.5, 1.0];
-    score += table[right] || 0;
-  });
-  renderAll();
-  if ($('aside-restart')) $('aside-restart').classList.remove('hidden');
-  alert(`Đã nộp bài! Điểm ước tính (phần có trong dữ liệu): ${score.toFixed(2)}`);
-}
-
-function restartCurrent() {
-  startSession(state.mode || 'review', state.examKey);
-}
-
-// Tự gắn sự kiện nếu trang chủ có nút Ôn tập / Kiểm tra mà chưa có onclick
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('button,a').forEach(el => {
-    const t = (el.textContent || '').toLowerCase();
-    if (!el.getAttribute('onclick')) {
-      if (t.includes('ôn tập')) el.addEventListener('click', () => startReview('de1'));
-      if (t.includes('kiểm tra') || t.includes('thi thử')) el.addEventListener('click', () => startExam('de1'));
+    function goHome() {
+      clearInterval(state.timerId);
+      state.mode = null;
+      state.submitted = false;
+      $('home-screen').classList.remove('hidden');
+      $('workspace').classList.add('hidden');
+      $('header-controls').classList.add('hidden');
+      $('score-banner').classList.add('hidden');
     }
-  });
-});
-</script>
+
+    function startReview(examKey) { startSession('review', examKey); }
+    function startExam(examKey) { startSession('exam', examKey); }
+
+    function startSession(mode, examKey) {
+      clearInterval(state.timerId);
+      state.mode = mode;
+      state.examKey = examKey;
+      state.p1Ans = {};
+      state.p2Ans = {};
+      state.submitted = false;
+      state.secondsLeft = 45 * 60;
+
+      $('home-screen').classList.add('hidden');
+      $('workspace').classList.remove('hidden');
+      $('header-controls').classList.remove('hidden');
+      $('score-banner').classList.add('hidden');
+      $('mode-badge').textContent = mode === 'review' ? 'Chế độ Ôn tập' : 'Chế độ Kiểm tra';
+
+      if (mode === 'exam') {
+        $('bottom-submit-area').classList.remove('hidden');
+        $('aside-actions').classList.remove('hidden');
+        $('aside-restart').classList.add('hidden');
+        updateTimerText();
+        state.timerId = setInterval(() => {
+          state.secondsLeft--;
+          updateTimerText();
+          if (state.secondsLeft <= 0) submitExam();
+        }, 1000);
+      } else {
+        $('bottom-submit-area').classList.add('hidden');
+        $('aside-actions').classList.add('hidden');
+        $('aside-restart').classList.remove('hidden');
+        $('timer-text').textContent = 'Ôn tập';
+      }
+      renderAll();
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+      const s = String(state.secondsLeft % 60).padStart(2, '0');
+      $('timer-text').textContent = `${m}:${s}`;
+    }
+
+    function renderAll() {
+      const exam = EXAM_DATA[state.examKey] || EXAM_DATA.de1;
+      renderPart1(exam);
+      renderPart2(exam);
+      renderPalettes(exam);
+      updateProgress(exam);
+    }
+
+    function renderPart1(exam) {
+      const showFeedback = state.mode === 'review' || state.submitted;
+      $('part1-list').innerHTML = exam.part1.map((item, idx) => {
+        const picked = state.p1Ans[idx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'border-slate-200 hover:bg-slate-50';
+          if (picked === oIdx) cls = 'border-blue-600 bg-blue-50 font-medium';
+          if (showFeedback && oIdx === item.ans) cls = 'border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold';
+          if (showFeedback && picked === oIdx && picked !== item.ans) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+          return `<button type="button" onclick="pickP1(${idx},${oIdx})" class="w-full text-left p-3 rounded-xl border ${cls} transition">${opt}</button>`;
+        }).join('');
+        const explain = showFeedback ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700"><b>Giải thích:</b> ${item.explain}</div>` : '';
+        return `<div id="q-p1-${idx}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm fade-in">
+          <p class="font-semibold text-slate-900 mb-3">${item.q}</p>
+          <div class="space-y-2">${optsHtml}</div>${explain}
+        </div>`;
+      }).join('');
+    }
+
+    function renderPart2(exam) {
+      const showFeedback = state.mode === 'review' || state.submitted;
+      $('part2-list').innerHTML = exam.part2.map((block, qIdx) => {
+        const rows = block.items.map((sub, sIdx) => {
+          const key = `${qIdx}-${sIdx}`;
+          const val = state.p2Ans[key];
+          const btnCls = (target) => {
+            if (val === target) {
+              if (!showFeedback) return 'bg-blue-600 text-white border-blue-600';
+              return sub.ans === target ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600';
+            }
+            if (showFeedback && sub.ans === target) return 'border-emerald-600 text-emerald-700 bg-emerald-50';
+            return 'border-slate-300 text-slate-700 hover:bg-slate-50';
+          };
+          return `<div class="p-3 rounded-xl border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-sm text-slate-800">${sub.label}</span>
+              <div class="flex gap-2 shrink-0">
+                <button type="button" onclick="pickP2('${key}',true)" class="px-3 py-1 rounded-lg border text-xs font-semibold ${btnCls(true)}">Đúng</button>
+                <button type="button" onclick="pickP2('${key}',false)" class="px-3 py-1 rounded-lg border text-xs font-semibold ${btnCls(false)}">Sai</button>
+              </div>
+            </div>
+            ${showFeedback ? `<p class="mt-2 text-xs text-slate-600">Đáp án: <b>${sub.ans ? 'Đúng' : 'Sai'}</b> — ${sub.explain}</p>` : ''}
+          </div>`;
+        }).join('');
+        return `<div id="q-p2-${qIdx}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm fade-in">
+          <p class="font-semibold text-slate-900 mb-2">${block.q}</p>
+          ${block.svg || ''}
+          <div class="space-y-2">${rows}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderPalettes(exam) {
+      const showFeedback = state.mode === 'review' || state.submitted;
+      $('palette-part1').innerHTML = exam.part1.map((item, idx) => {
+        const picked = state.p1Ans[idx];
+        let cls = 'bg-slate-100 text-slate-700 border-slate-300';
+        if (showFeedback && picked !== undefined) cls = picked === item.ans ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-rose-500 text-white border-rose-500';
+        else if (picked !== undefined) cls = 'bg-blue-600 text-white border-blue-600';
+        return `<button type="button" onclick="jumpTo('q-p1-${idx}')" class="h-8 rounded-lg border text-xs font-semibold ${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      $('palette-part2').innerHTML = exam.part2.map((_, idx) => {
+        const done = [0,1,2,3].some(s => state.p2Ans[`${idx}-${s}`] !== undefined);
+        const cls = done ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-100 text-slate-700 border-slate-300';
+        return `<button type="button" onclick="jumpTo('q-p2-${idx}')" class="h-8 rounded-lg border text-xs font-semibold ${cls}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function pickP1(qIdx, oIdx) {
+      if (state.submitted && state.mode === 'exam') return;
+      state.p1Ans[qIdx] = oIdx;
+      renderAll();
+    }
+
+    function pickP2(key, val) {
+      if (state.submitted && state.mode === 'exam') return;
+      state.p2Ans[key] = val;
+      renderAll();
+    }
+
+    function jumpTo(id) { $(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+    function updateProgress(exam) {
+      const total = exam.part1.length + exam.part2.length * 4;
+      const done = Object.keys(state.p1Ans).length + Object.keys(state.p2Ans).length;
+      $('progress-text').textContent = `${done}/${total}`;
+    }
+
+    function confirmSubmitModal() { $('submit-modal').classList.remove('hidden'); }
+    function closeSubmitModal() { $('submit-modal').classList.add('hidden'); }
+
+    function submitExam() {
+      closeSubmitModal();
+      clearInterval(state.timerId);
+      state.submitted = true;
+      const exam = EXAM_DATA[state.examKey] || EXAM_DATA.de1;
+      let score = 0;
+      exam.part1.forEach((q, i) => { if (state.p1Ans[i] === q.ans) score += 0.25; });
+      const table = [0, 0.1, 0.25, 0.5, 1.0];
+      exam.part2.forEach((block, qIdx) => {
+        let right = 0;
+        block.items.forEach((sub, sIdx) => { if (state.p2Ans[`${qIdx}-${sIdx}`] === sub.ans) right++; });
+        score += table[right] || 0;
+      });
+      renderAll();
+      $('score-banner').classList.remove('hidden');
+      $('score-text').textContent = `Điểm: ${score.toFixed(2)} (Phần I: ${exam.part1.length} câu × 0,25; Phần II: thang 0,1 - 0,25 - 0,5 - 1,0)`;
+      $('aside-restart').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartCurrent() { startSession(state.mode || 'review', state.examKey); }
+  </script>
 </body>
 </html>
