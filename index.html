@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập & Thi Thử Công Nghệ 12 - Kiểm Tra Cuối Học Kì I</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter hỗ trợ tiếng Việt đẹp -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#1e3a8a',
+                            600: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Tùy chỉnh thanh cuộn cho bảng câu hỏi */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-bolt text-xl text-yellow-300"></i>
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="font-bold text-base leading-tight">CÔNG NGHỆ 12</h1>
+                    <p class="text-xs text-blue-200">Ôn tập & Kiểm tra Cuối HK I</p>
+                </div>
+            </div>
+
+            <!-- Khu vực hiển thị trạng thái bài thi / đồng hồ -->
+            <div id="header-controls" class="flex items-center space-x-2 sm:space-x-3 hidden">
+                <div id="exam-badge" class="hidden md:flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-800 text-blue-100 border border-blue-700">
+                    <!-- JS điền -->
+                </div>
+                <div id="timer-box" class="hidden flex items-center space-x-2 bg-slate-800 border border-slate-700 px-3 sm:px-4 py-1.5 rounded-xl font-mono font-bold text-base sm:text-lg text-amber-400 shadow-inner">
+                    <i class="fa-regular fa-clock text-sm sm:text-base"></i>
+                    <span id="timer-display">45:00</span>
+                </div>
+                <button id="btn-submit-top" onclick="confirmSubmitModal()" class="hidden bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white font-semibold px-3 sm:px-4 py-2 rounded-xl text-sm shadow-md flex items-center space-x-1.5">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Nộp bài</span>
+                </button>
+                <button onclick="goHome()" class="bg-slate-700 hover:bg-slate-600 active:scale-95 transition text-white font-medium px-3 py-2 rounded-xl text-sm flex items-center space-x-1.5" title="Về trang chủ">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MÀN HÌNH CHÍNH (HOME) ==================== -->
+    <main id="home-screen" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 fade-in">
+        <div class="text-center mb-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-3">
+                <i class="fa-solid fa-graduation-cap"></i> Hệ thống thi trực tuyến chuẩn cấu trúc mới
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mb-3">
+                Đề Minh Hoạ Kiểm Tra Cuối Học Kì I
+            </h2>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
+                Môn <strong>Công nghệ lớp 12</strong> (Định hướng Công nghiệp). Chọn đề thi và chế độ học tập bên dưới để bắt đầu ôn luyện hoặc thi thử như thật.
+            </p>
+        </div>
+
+        <!-- Lưới chọn 2 Đề -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <!-- Card Đề số 1 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col">
+                <div class="bg-gradient-to-r from-navy-900 to-blue-800 p-6 text-white relative">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-200">Bộ đề chuẩn GD&ĐT</span>
+                            <h3 class="text-2xl font-bold mt-1">Đề minh hoạ số 1</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center text-2xl font-extrabold">
+                            01
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/15"><i class="fa-solid fa-list-check mr-1"></i>12 câu trắc nghiệm (3,0đ)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/15"><i class="fa-solid fa-check-double mr-1"></i>4 câu Đúng/Sai (4,0đ)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/15"><i class="fa-regular fa-clock mr-1"></i>45 phút</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Bao gồm sơ đồ mạch điện chiếu sáng phòng khách (cầu chì, công tắc 2 cực K1, 3 cực K2, đèn Đ1, Đ2), kiến thức kĩ thuật điện, hệ thống điện quốc gia và an toàn điện.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <button onclick="startQuiz(1, 'review')" class="w-full py-3 px-4 rounded-xl border-2 border-blue-700 text-blue-700 font-semibold text-sm hover:bg-blue-50 active:scale-95 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Ôn tập
+                        </button>
+                        <button onclick="startQuiz(1, 'exam')" class="w-full py-3 px-4 rounded-xl bg-blue-700 text-white font-semibold text-sm hover:bg-blue-800 active:scale-95 transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-stopwatch"></i> Kiểm tra
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Đề số 2 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col">
+                <div class="bg-gradient-to-r from-blue-900 to-indigo-800 p-6 text-white relative">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-200">Bộ đề chuẩn GD&ĐT</span>
+                            <h3 class="text-2xl font-bold mt-1">Đề minh hoạ số 2</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center text-2xl font-extrabold">
+                            02
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/15"><i class="fa-solid fa-list-check mr-1"></i>12 câu trắc nghiệm (3,0đ)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/15"><i class="fa-solid fa-check-double mr-1"></i>4 câu Đúng/Sai (4,0đ)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/15"><i class="fa-regular fa-clock mr-1"></i>45 phút</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Bao gồm sơ đồ mạch điện phòng khách (aptomat CB, công tắc 3 cực CT, đèn Đ1, Đ2, ổ cắm OC), tiết kiệm điện năng, sơ đồ nguyên lí và an toàn khi sửa chữa điện.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <button onclick="startQuiz(2, 'review')" class="w-full py-3 px-4 rounded-xl border-2 border-indigo-700 text-indigo-700 font-semibold text-sm hover:bg-indigo-50 active:scale-95 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Ôn tập
+                        </button>
+                        <button onclick="startQuiz(2, 'exam')" class="w-full py-3 px-4 rounded-xl bg-indigo-700 text-white font-semibold text-sm hover:bg-indigo-800 active:scale-95 transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-stopwatch"></i> Kiểm tra
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thông tin thang điểm -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h4 class="font-bold text-navy-900 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-blue-600"></i> Quy tắc tính điểm chuẩn Bộ GD&ĐT (Tổng 7,0 điểm trắc nghiệm)
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <div class="font-semibold text-navy-900 mb-1">Phần I: Nhiều phương án lựa chọn (3,0 điểm)</div>
+                    <p>Gồm 12 câu hỏi. Mỗi câu trả lời đúng được <strong>0,25 điểm</strong>.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <div class="font-semibold text-navy-900 mb-1">Phần II: Trắc nghiệm Đúng / Sai (4,0 điểm)</div>
+                    <p>Gồm 4 câu (mỗi câu 4 ý a, b, c, d). Điểm mỗi câu:</p>
+                    <ul class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-slate-700">
+                        <li>• 1 ý đúng: <span class="text-blue-700">0,1đ</span></li>
+                        <li>• 2 ý đúng: <span class="text-blue-700">0,25đ</span></li>
+                        <li>• 3 ý đúng: <span class="text-blue-700">0,5đ</span></li>
+                        <li>• 4 ý đúng: <span class="text-emerald-700 font-bold">1,0đ</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MÀN HÌNH LÀM BÀI (QUIZ / EXAM) ==================== -->
+    <main id="quiz-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+            
+            <!-- Cột trái: Nội dung câu hỏi -->
+            <div class="flex-1 w-full space-y-6" id="questions-container">
+                <!-- Banner kết quả (chỉ hiện sau khi nộp bài thi) -->
+                <div id="result-banner" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden fade-in">
+                    <!-- JS render -->
+                </div>
+
+                <!-- Tiêu đề đề thi -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 id="quiz-title" class="text-xl font-bold text-navy-900">Đề minh hoạ số 1</h2>
+                        <p id="quiz-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Chế độ Ôn tập - Chọn đáp án để xem giải thích ngay</p>
+                    </div>
+                    <div id="review-score-pill" class="hidden px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 font-bold text-sm self-start sm:self-center">
+                        Đã đúng: <span id="review-correct-count">0</span> / 16 câu
+                    </div>
+                </div>
+
+                <!-- Phần I -->
+                <section>
+                    <div class="flex items-center gap-2 mb-4 px-1">
+                        <span class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold uppercase">Phần I</span>
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg">Câu trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)</h3>
+                    </div>
+                    <div id="part1-list" class="space-y-4">
+                        <!-- JS render -->
+                    </div>
+                </section>
+
+                <!-- Phần II -->
+                <section class="pt-4">
+                    <div class="flex items-center gap-2 mb-4 px-1">
+                        <span class="px-3 py-1 rounded-lg bg-blue-700 text-white text-xs font-bold uppercase">Phần II</span>
+                        <h3 class="font-bold text-navy-900 text-base sm:text-lg">Câu trắc nghiệm đúng sai (4,0 điểm)</h3>
+                    </div>
+                    <div id="part2-list" class="space-y-6">
+                        <!-- JS render -->
+                    </div>
+                </section>
+
+                <!-- Nút nộp bài dưới cùng cho chế độ Kiểm tra -->
+                <div id="bottom-submit-area" class="hidden pt-4 pb-8 flex justify-center">
+                    <button onclick="confirmSubmitModal()" class="w-full sm:w-auto px-10 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white font-bold text-base shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Nộp bài và Chấm điểm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cột phải: Bảng điều hướng câu hỏi (Question Palette) -->
+            <aside class="w-full lg:w-72 xl:w-80 lg:sticky lg:top-24 shrink-0">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-grip text-blue-600"></i> Danh sách câu hỏi
+                        </h4>
+                        <span id="progress-text" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0/16</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="text-[11px] font-bold uppercase text-slate-400 mb-2 tracking-wider">Phần I (1 - 12)</p>
+                        <div id="palette-part1" class="grid grid-cols-6 gap-2">
+                            <!-- JS render -->
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <p class="text-[11px] font-bold uppercase text-slate-400 mb-2 tracking-wider">Phần II (1 - 4)</p>
+                        <div id="palette-part2" class="grid grid-cols-4 gap-2">
+                            <!-- JS render -->
+                        </div>
+                    </div>
+
+                    <!-- Chú thích màu -->
+                    <div class="border-t border-slate-100 pt-3 flex flex-wrap gap-3 text-xs text-slate-600">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Đã làm
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai
+                        </div>
+                    </div>
+
+                    <div id="aside-actions" class="mt-4 pt-4 border-t border-slate-100 hidden">
+                        <button onclick="confirmSubmitModal()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white font-semibold text-sm shadow">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Nộp bài ngay
+                        </button>
+                    </div>
+                    <div id="aside-restart" class="mt-4 pt-4 border-t border-slate-100 hidden">
+                        <button onclick="restartCurrent()" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-95 transition text-white font-semibold text-sm shadow">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Làm lại đề này
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ==================== MODAL XÁC NHẬN NỘP BÀI ==================== -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900 mb-2">Xác nhận nộp bài?</h3>
+            <p id="submit-modal-msg" class="text-sm text-slate-600 mb-6">
+                Bạn có chắc chắn muốn nộp bài và kết thúc thời gian làm bài không?
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Kiểm tra lại
+                </button>
+                <button onclick="submitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow transition">
+                    Nộp bài
+                </button>
+            </div>
+  
